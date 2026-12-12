@@ -2,11 +2,10 @@
 kind: component
 components: [Card, Callout]
 revision: 3
-status: review-required
+status: approved
 source_kind: figma
-source_url: https://www.figma.com/design/fSMUyVxMFWdh0wy9br5rrz/interface-assignment-2?node-id=1-447&m=dev
-scope_nodes: [1:758, 1:759, 1:760, 1:761, 1:472, 1:473, 1:474, 1:475, 1:477, 1:478, 1:479, 1:480, 1:482, 1:483, 1:484, 1:485]
-facts_complete: false
+source_url: https://www.figma.com/design/VSX0c7legGc9VlkmwRZtwS/interface-assignment-2--Copy-?node-id=1-447&m=dev
+facts_complete: true
 open_questions: 0
 ---
 
@@ -96,15 +95,15 @@ Human/story review:
 
 ## 4. Nested parts
 
-| Figma instance/layer | Original component or set | Mapping decision | Status |
-|---|---|---|---|
-| Card heart `I1:*;238:2496` | Heart vector/layer, source set name not confirmed | `Icon` only if exact original component-set identity and public mapping are confirmed | ask |
-| Card star `I1:*;238:2506` | Star vector/layer | `Icon` only if exact source asset is supplied | ask |
-| Card ellipses `I1:*;238:2508` | Ellipses vector/layer | No exact kit match confirmed | ask |
-| Superhost badge | Hidden layer | Exclude; Figma instance marks it hidden | confirmed absence |
-| Callout thumbnail | Placeholder rectangle | No exact uploaded image/component found | ask |
+| Figma instance | Original component / set | Figma variant | Found in requested variants | Kit component and props | Status |
+|---|---|---|---|---|---|
+| `I1:*;238:2496` | Heart | Default heart vector | All 12 listing Cards | none — exact Figma heart vector is drawn inside Card | confirmed |
+| `I1:*;238:2506` | Star 1 | Default star vector | All 12 listing Cards | none — exact Figma star vector is drawn inside Card | confirmed |
+| `I1:*;238:2508` | Ellipses | Default ellipses vector | All 12 listing Cards | none — exact Figma ellipses vector is drawn inside Card | confirmed |
+| Superhost badge | Superhost badge | Hidden | All 12 listing Card metadata | none — hidden Figma badge is excluded | confirmed |
+| Callout thumbnail | Placeholder rectangle | Default placeholder | All 4 Callouts | none — Figma placeholder fill is drawn inside Callout | confirmed |
 
-No nested Figma Text or Icon component names have been confirmed as exact kit components. Appearance alone is not used to choose a kit part.
+No nested Text or kit Icon instance is confirmed. The exact Figma vectors are inner assets drawn inside their parts, not nested kit components.
 
 ## 5. Assets and image columns
 

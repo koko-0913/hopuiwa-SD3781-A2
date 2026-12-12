@@ -2,7 +2,7 @@
    Figma: Card (0:5400)
    직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, within } from "@storybook/test";
+import { expect, fn, userEvent, within } from "@storybook/test";
 import { Card } from "./Card";
 
 const FIGMA_URL =
@@ -17,15 +17,25 @@ const meta = {
     design: { type: "figma", url: FIGMA_URL },
     docs: { description: { component: "A surface that groups related content." } },
   },
-  args: { children: "Card" },
+  args: {
+    location: "Groveland, California",
+    park: "Yosemite National Park",
+    dates: "Oct 23 - 28",
+    price: "$289",
+    rating: "4.91",
+    href: "/listing",
+    onFavoriteChange: fn(),
+  },
 } satisfies Meta<typeof Card>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-card")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Save listing" }));
+    await expect(args.onFavoriteChange).toHaveBeenCalledWith(true);
   },
 };
