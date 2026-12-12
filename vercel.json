@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm typecheck && pnpm ds:guard && pnpm web:build",
-  "outputDirectory": "dist"
+  "buildCommand": "pnpm typecheck && pnpm ds:guard && pnpm build-storybook",
+  "outputDirectory": "storybook-static"
 }
