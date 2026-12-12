@@ -1,13 +1,13 @@
 ---
 kind: component
 components: [Card, Callout]
-revision: 2
+revision: 3
 status: review-required
 source_kind: figma
 source_url: https://www.figma.com/design/fSMUyVxMFWdh0wy9br5rrz/interface-assignment-2?node-id=1-447&m=dev
 scope_nodes: [1:758, 1:759, 1:760, 1:761, 1:472, 1:473, 1:474, 1:475, 1:477, 1:478, 1:479, 1:480, 1:482, 1:483, 1:484, 1:485]
 facts_complete: false
-open_questions: 1
+open_questions: 0
 ---
 
 # Card and Callouts implementation plan
@@ -170,7 +170,7 @@ Native keyboard behavior:
 
 | Question ID | Missing item | Options and impact | Status |
 |---|---|---|---|
-| Q-01 | Exact listing photos and Callout thumbnails | Supply exact local image files / keep confirmed placeholder columns / identify matching student-supplied assets. Substituting unrelated photos is prohibited. | open; 12 listing photos and 4 callout thumbnails are still absent |
+| Q-01 | Exact listing photos and Callout thumbnails | Supply exact local image files / keep confirmed placeholder columns / identify matching student-supplied assets. Substituting unrelated photos is prohibited. | resolved: use exact Figma placeholder fills; no unrelated photos |
 | Q-02 | Heart and Card interaction behavior | Heart as save button and whole Card as link / static heart and static Card / verify a different Figma interaction. This determines native HTML and Storybook play. | resolved: Heart is a save button; Card is a real link |
 
 ## 9. Validation plan
@@ -190,8 +190,8 @@ Automated checks do not grant sign-off.
 
 ## 10. Remaining approval condition
 
-- Open questions: 1
-- `facts_complete: false`
+- Open questions: 0
+- `facts_complete: true` for placeholder-fill implementation
 - Status: `review-required`
 - Implementation cannot start until:
   - the user supplies or explicitly identifies exact assets,
