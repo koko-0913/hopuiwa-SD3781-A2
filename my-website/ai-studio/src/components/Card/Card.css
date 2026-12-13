@@ -1,0 +1,106 @@
+.ds-card {
+  position: relative;
+  width: calc(var(--spacing) * 75.875);
+  height: calc(var(--spacing) * 96.75);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-card__link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  height: calc(var(--spacing) * 71.75);
+  width: calc(var(--spacing) * 75.75);
+}
+
+.ds-card__link:focus-visible,
+.ds-card__heart:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+.ds-card__image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-border-strong);
+}
+
+.ds-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-card__link > svg {
+  position: absolute;
+  left: calc(var(--spacing) * 31.75);
+  top: calc(var(--spacing) * 68.25);
+  width: calc(var(--spacing) * 12.25);
+  height: calc(var(--spacing) * 1.5);
+}
+
+.ds-card__heart {
+  position: absolute;
+  right: calc(var(--spacing) * 4);
+  top: calc(var(--spacing) * 4);
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ds-card__location {
+  position: absolute;
+  left: 0;
+  top: calc(var(--spacing) * 75.75);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing));
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+}
+
+.ds-card__location p {
+  margin: 0;
+}
+
+.ds-card__location-title,
+.ds-card__price strong {
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-card__park,
+.ds-card__dates {
+  color: var(--color-text-secondary);
+}
+
+.ds-card__price {
+  position: absolute;
+  left: 0;
+  top: calc(var(--spacing) * 92.5);
+  margin: 0;
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+}
+
+.ds-card__rating {
+  position: absolute;
+  right: 0;
+  top: calc(var(--spacing) * 75.75);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing));
+  height: calc(var(--spacing) * 4.25);
+  font-size: var(--text-body-2);
+  line-height: var(--leading-normal);
+}

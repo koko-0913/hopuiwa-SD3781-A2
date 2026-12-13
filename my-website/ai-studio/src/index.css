@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "./tokens/tokens.css";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "DM Sans", "SF Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Favorite state visual feedback for the DS Card component */
+.ds-card__heart[aria-pressed="true"] svg path {
+  fill: var(--color-primary);
+  fill-opacity: 1;
+  stroke: var(--color-on-primary);
+}
+
+.ds-card {
+  width: 100% !important;
+  max-width: 303.5px;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-card__link {
+  width: 100% !important;
+}
+
+.ds-card:hover {
+  transform: translateY(-2px);
+}
+
+.ds-card__link > svg {
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+/* Callout white card surface matching Figma Home_1508a56f.png */
+.ds-callout {
+  width: 100% !important;
+  background: var(--color-surface-raised);
+}
+
+.ds-callout--confirmed .ds-callout__status {
+  color: var(--color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-card {
+    transition: none;
+  }
+  .ds-card:hover {
+    transform: none;
+  }
+}
